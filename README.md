@@ -24,14 +24,14 @@ flowchart TD
   style save fill:#2f5fd0,color:#fff,stroke:#2f5fd0
 ```
 
-| What goes wrong                                       | What the app does                                                                                            | Where                                        |
-| ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ | -------------------------------------------- |
-| The app closes while it saves                         | The delivery and its place in the queue are one transaction. Both are saved, or the screen shows neither.    | [src/queue.ts](src/queue.ts)                 |
-| The server saves the change, but the answer gets lost | The phone sends it again with the same id. The server knows that id and only repeats its answer.             | [server/receive.ts](server/receive.ts)       |
-| The driver corrects a delivery before it was sent     | Changes go one at a time, oldest first. When one gets no answer, the ones behind it wait.                    | [src/queue.ts](src/queue.ts)                 |
-| The customer cancelled, and the driver didn't know    | The server refuses that change. The driver sees the reason, and the rest of the queue goes on.               | [src/queue.ts](src/queue.ts)                 |
-| The phone shows full bars, but there is no internet   | The app never trusts the signal icon. It tries to send, and waits longer after each failure, up to a minute. | [src/courier.ts](src/courier.ts)             |
-| A hotel wifi answers everything with its login page   | Only an answer that repeats the id of the change counts.                                                     | [src/http.ts](src/http.ts)                   |
+| What goes wrong                                       | What the app does                                                                                                                   |
+| ----------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| The app closes while it saves                         | The delivery and its place in the queue are one transaction. Both are saved, or the screen shows neither. [Code](src/queue.ts)      |
+| The server saves the change, but the answer gets lost | The phone sends it again with the same id. The server knows that id and only repeats its answer. [Code](server/receive.ts)          |
+| The driver corrects a delivery before it was sent     | Changes go one at a time, oldest first. When one gets no answer, the ones behind it wait. [Code](src/queue.ts)                      |
+| The customer cancelled, and the driver didn't know    | The server refuses that change. The driver sees the reason, and the rest of the queue goes on. [Code](src/queue.ts)                 |
+| The phone shows full bars, but there is no internet   | The app never trusts the signal icon. It tries to send, and waits longer after each failure, up to a minute. [Code](src/courier.ts) |
+| A hotel wifi answers everything with its login page   | Only an answer that repeats the id of the change counts. [Code](src/http.ts)                                                        |
 
 ## The test
 
