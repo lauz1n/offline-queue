@@ -4,19 +4,30 @@
   "main": "index.ts",
   "dependencies": {
     "expo": "~58.1.5",
+    "expo-constants": "~58.0.16",
+    "expo-sqlite": "~58.0.20",
     "expo-status-bar": "~58.0.6",
     "react": "19.3.0",
-    "react-native": "0.88.2"
+    "react-native": "0.88.2",
+    "react-native-safe-area-context": "~5.11.1"
   },
   "devDependencies": {
+    "@types/node": "^26.6.12",
     "@types/react": "~19.3.0",
     "typescript": "~6.0.3"
   },
   "scripts": {
     "start": "expo start",
-    "android": "expo start --android",
-    "ios": "expo start --ios",
-    "web": "expo start --web"
+    "server": "node server/start.ts",
+    "test": "node --test \"test/**/*.test.ts\"",
+    "typecheck": "tsc --noEmit"
   },
-  "private": true
+  "private": true,
+  "description": "A phone app that works with no signal. Everything is saved first and sent later, once.",
+  "license": "MIT",
+  "author": "lauz1n",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  }
 }
